@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <title>ISLA Studio - Documentação Técnica e Segurança</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #0f172a;
+      background: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+    h1, h2, h3, h4 { margin: 0; color: #020617; line-height: 1.15; }
+    h1 { font-size: 36px; letter-spacing: -0.02em; }
+    h2 { margin-top: 28px; padding-top: 8px; border-top: 2px solid #0f172a; font-size: 21px; }
+    h3 { margin-top: 18px; font-size: 15px; color: #0f766e; }
+    h4 { margin-top: 12px; font-size: 12px; color: #334155; text-transform: uppercase; letter-spacing: 0.08em; }
+    p { margin: 8px 0; }
+    a { color: #0369a1; text-decoration: none; }
+    ul { margin: 7px 0 10px 18px; padding: 0; }
+    li { margin: 3px 0; }
+    code {
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10.5px;
+    }
+    pre {
+      margin: 8px 0;
+      padding: 10px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+    table {
+      width: 100%;
+      margin: 10px 0 16px;
+      border-collapse: collapse;
+      page-break-inside: avoid;
+    }
+    th, td {
+      padding: 7px 8px;
+      vertical-align: top;
+      border: 1px solid #cbd5e1;
+    }
+    th {
+      color: #ffffff;
+      background: #0f172a;
+      text-align: left;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cover {
+      min-height: 245mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      background:
+        linear-gradient(135deg, rgba(8,145,178,0.08), rgba(15,23,42,0.02)),
+        #ffffff;
+    }
+    .cover-top {
+      padding-top: 22mm;
+    }
+    .brand {
+      margin-bottom: 18px;
+      color: #0891b2;
+      font-weight: 800;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+    }
+    .subtitle {
+      max-width: 620px;
+      margin-top: 18px;
+      color: #475569;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 30px;
+    }
+    .meta-card {
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255,255,255,0.8);
+    }
+    .meta-label {
+      margin-bottom: 5px;
+      color: #64748b;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .meta-value { font-weight: 700; color: #0f172a; }
+    .toc {
+      page-break-after: always;
+    }
+    .toc ol {
+      columns: 2;
+      margin-left: 18px;
+      padding-left: 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 10px;
+    }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+    .badge.info { background: #e0f2fe; color: #075985; }
+    .note {
+      margin: 12px 0;
+      padding: 10px 12px;
+      border-left: 4px solid #0891b2;
+      background: #f0f9ff;
+    }
+    .warning {
+      margin: 12px 0;
+      padding: 10px 12px;
+      border-left: 4px solid #f59e0b;
+      background: #fffbeb;
+    }
+    .page-break { page-break-before: always; }
+    .small { color: #64748b; font-size: 10px; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="cover-top">
+      <div class="brand">ISLA Studio</div>
+      <h1>Documentação Técnica, Segurança e Operação</h1>
+      <p class="subtitle">
+        Manual completo do projeto ISLA Studio: arquitetura, rotas, componentes, fluxo de contacto,
+        internacionalização, segurança, privacidade, RGPD/LGPD, manutenção e procedimentos para futuras equipas.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="meta-label">Projeto</div>
+          <div class="meta-value">ISLA Studio - site institucional e comercial</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Stack</div>
+          <div class="meta-value">Next.js 16, React 18, TypeScript, Tailwind, next-intl</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Pasta local</div>
+          <div class="meta-value">BK ISLA/isla-studio</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Data da documentação</div>
+          <div class="meta-value">10 de maio de 2026</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Estado de validação</div>
+          <div class="meta-value">Build, lint e audit aprovados</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Documento</div>
+          <div class="meta-value">Preparado para passagem de projeto e manutenção futura</div>
+        </div>
+      </div>
+    </div>
+    <p class="small">
+      Nota: esta documentação descreve a implementação técnica e boas práticas de segurança/privacidade.
+      Não substitui auditoria jurídica formal para RGPD, LGPD ou legislação setorial.
+    </p>
+  </section>
+
+  <section class="toc">
+    <h2>Índice</h2>
+    <ol>
+      <li>Resumo Executivo</li>
+      <li>Objetivo Comercial do Site</li>
+      <li>Stack e Dependências</li>
+      <li>Arquitetura de Pastas</li>
+      <li>Rotas e Páginas</li>
+      <li>Componentes Principais</li>
+      <li>Internacionalização</li>
+      <li>Formulário e Fluxo de Contacto</li>
+      <li>Segurança Técnica</li>
+      <li>RGPD, LGPD e Cookies</li>
+      <li>SEO, Sitemap e Robots</li>
+      <li>Variáveis de Ambiente</li>
+      <li>Build, Lint e Qualidade</li>
+      <li>Limpeza e Código Removido</li>
+      <li>Deploy e Operação</li>
+      <li>Riscos Residuais e Melhorias Futuras</li>
+      <li>Checklist de Manutenção</li>
+      <li>Fontes Normativas Consultadas</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>1. Resumo Executivo</h2>
+    <p>
+      O projeto ISLA Studio é um site institucional e comercial para venda de websites, lojas online,
+      soluções para restaurantes, sistemas simples e automações para negócios locais e empresas.
+    </p>
+    <p>
+      A proposta do produto não é apenas "webdesign"; a página posiciona a ISLA como uma solução que cria
+      presença digital, canais de contacto, pedidos de orçamento, reservas, WhatsApp e evolução para sistemas internos.
+    </p>
+    <table>
+      <tr><th>Área</th><th>Estado atual</th><th>Comentário de engenharia</th></tr>
+      <tr>
+        <td>Build</td>
+        <td><span class="badge">Aprovado</span></td>
+        <td><code>npm run build</code> executado com sucesso em Next.js 16.2.6.</td>
+      </tr>
+      <tr>
+        <td>Lint</td>
+        <td><span class="badge">Aprovado</span></td>
+        <td><code>eslint . --max-warnings=0</code> executado sem erros nem avisos.</td>
+      </tr>
+      <tr>
+        <td>Vulnerabilidades</td>
+        <td><span class="badge">0 vulnerabilidades</span></td>
+        <td><code>npm audit</code> retorna <code>found 0 vulnerabilities</code>.</td>
+      </tr>
+      <tr>
+        <td>Privacidade</td>
+        <td><span class="badge info">Boa base</span></td>
+        <td>Cookies opcionais controlados por consentimento; política atualizada para RGPD e LGPD.</td>
+      </tr>
+      <tr>
+        <td>Segurança</td>
+        <td><span class="badge info">Endurecido</span></td>
+        <td>Headers, CSP, rate limit, honeypot, validação Zod, sanitização e respostas no-store.</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>2. Objetivo Comercial do Site</h2>
+    <p>
+      O site comunica a ISLA como uma marca que cria sites, lojas online e sistemas simples com foco em
+      resultados práticos. A mensagem deve continuar acessível para negócios locais, mas com visual digital/tecnológico.
+    </p>
+    <h3>Promessa central</h3>
+    <p>
+      Criar presença digital profissional e caminhos claros para o cliente final pedir orçamento, reservar, comprar
+      ou iniciar conversa via WhatsApp.
+    </p>
+    <h3>Diferenciais implementados</h3>
+    <ul>
+      <li>Secção de diferencial competitivo comparando entrega genérica de mercado vs abordagem ISLA.</li>
+      <li>Secção "Depois de publicar" com plano de lançamento e divulgação.</li>
+      <li>Painel digital no hero, simulando métricas e fluxo de conversão.</li>
+      <li>Preços em quatro níveis: página de arranque, site profissional, loja online e sistema à medida.</li>
+      <li>WhatsApp, formulários, SEO base, consentimento de cookies e páginas legais.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Stack e Dependências</h2>
+    <table>
+      <tr><th>Categoria</th><th>Tecnologia</th><th>Uso no projeto</th></tr>
+      <tr><td>Framework</td><td>Next.js ^16.2.6</td><td>App Router, rotas estáticas, API route, metadata, sitemap e robots.</td></tr>
+      <tr><td>UI</td><td>React ^18.3.1</td><td>Componentes client/server.</td></tr>
+      <tr><td>Linguagem</td><td>TypeScript ^5.5.3</td><td>Tipagem de páginas, componentes, validações e API.</td></tr>
+      <tr><td>Estilo</td><td>Tailwind CSS ^3.4.6</td><td>Layout, responsividade, design system visual.</td></tr>
+      <tr><td>Formulários</td><td>Zod ^3.23.8</td><td>Validação de dados do formulário de contacto.</td></tr>
+      <tr><td>i18n</td><td>next-intl ^4.11.0</td><td>Conteúdo em PT e EN.</td></tr>
+      <tr><td>Cookies</td><td>cookies-next ^4.2.1</td><td>Armazenamento de consentimento de cookies.</td></tr>
+      <tr><td>Scroll</td><td>lenis ^1.3.23</td><td>Scroll suave em desktop.</td></tr>
+      <tr><td>Lint</td><td>ESLint 9 + eslint-config-next 16</td><td>Qualidade de código com zero warnings.</td></tr>
+    </table>
+
+    <h3>Scripts operacionais</h3>
+    <pre>npm run dev      # servidor local de desenvolvimento
+npm run build    # build de produção
+npm run start    # servidor de produção após build
+npm run lint     # verificação ESLint com max-warnings=0
+npm audit        # auditoria de vulnerabilidades</pre>
+  </section>
+
+  <section class="page-break">
+    <h2>4. Arquitetura de Pastas</h2>
+    <p>Estrutura relevante do projeto, ignorando <code>node_modules</code> e <code>.next</code>.</p>
+    <pre>isla-studio/
+  app/
+    layout.tsx
+    page.tsx
+    globals.css
+    robots.ts
+    sitemap.ts
+    api/contact/route.ts
+    [locale]/
+      layout.tsx
+      page.tsx
+      contacto/page.tsx
+      portfolio/page.tsx
+      privacidade/page.tsx
+      termos/page.tsx
+      [service]/page.tsx
+  components/
+    security/GoogleAnalytics.tsx
+    ui/
+      Hero.tsx
+      DigitalCommandPanel.tsx
+      Guarantees.tsx
+      Audience.tsx
+      CompetitiveAdvantages.tsx
+      LaunchPlaybook.tsx
+      Services.tsx
+      ConversionCTA.tsx
+      PortfolioGrid.tsx
+      Pricing.tsx
+      Process.tsx
+      FAQ.tsx
+      SocialProof.tsx
+      ContactForm.tsx
+      CookieConsent.tsx
+      CookieSettingsButton.tsx
+      FloatingWhatsApp.tsx
+      Navbar.tsx
+      Footer.tsx
+      SmoothScroll.tsx
+      CustomCursor.tsx
+  lib/
+    analytics.ts
+    sanitization.ts
+    seo.ts
+    validations.ts
+  messages/
+    pt.json
+    en.json
+  i18n/request.ts
+  navigation.ts
+  proxy.ts
+  next.config.js
+  eslint.config.mjs</pre>
+
+    <h3>Decisões de arquitetura</h3>
+    <ul>
+      <li><code>app/[locale]</code> concentra páginas localizadas em português e inglês.</li>
+      <li><code>messages/pt.json</code> e <code>messages/en.json</code> centralizam texto de UI e marketing.</li>
+      <li><code>app/api/contact/route.ts</code> mantém envio de email no servidor, evitando exposição da chave Resend no cliente.</li>
+      <li><code>components/ui</code> contém componentes visuais de página; <code>components/security</code> contém integrações sensíveis como Analytics.</li>
+      <li><code>lib</code> guarda funções de domínio transversal: SEO, validação, sanitização e tracking.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Rotas e Páginas</h2>
+    <table>
+      <tr><th>Rota</th><th>Tipo</th><th>Função</th></tr>
+      <tr><td><code>/</code></td><td>Redirect/entrada</td><td>Entrada base; a navegação principal trabalha com locale obrigatório.</td></tr>
+      <tr><td><code>/pt</code>, <code>/en</code></td><td>Home</td><td>Página principal com proposta, diferenciais, preços, portfólio e CTA.</td></tr>
+      <tr><td><code>/pt/contacto</code>, <code>/en/contacto</code></td><td>Contacto</td><td>Formulário de pedido de orçamento e links diretos.</td></tr>
+      <tr><td><code>/pt/portfolio</code>, <code>/en/portfolio</code></td><td>Portfólio</td><td>Exemplos de soluções adaptáveis.</td></tr>
+      <tr><td><code>/pt/privacidade</code>, <code>/en/privacidade</code></td><td>Legal</td><td>Política de privacidade RGPD/LGPD.</td></tr>
+      <tr><td><code>/pt/termos</code>, <code>/en/termos</code></td><td>Legal</td><td>Termos de utilização.</td></tr>
+      <tr><td><code>/[locale]/[service]</code></td><td>Serviços</td><td>Páginas para restaurantes, lojas online, sites empresariais e sistemas.</td></tr>
+      <tr><td><code>/api/contact</code></td><td>API</td><td>Recebe dados do formulário, valida, sanitiza e envia email pela Resend.</td></tr>
+      <tr><td><code>/robots.txt</code></td><td>SEO</td><td>Gera instruções de indexação.</td></tr>
+      <tr><td><code>/sitemap.xml</code></td><td>SEO</td><td>Gera URLs localizadas e de serviços.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>6. Componentes Principais</h2>
+    <table>
+      <tr><th>Componente</th><th>Responsabilidade</th><th>Observação</th></tr>
+      <tr><td><code>Hero</code></td><td>Primeiro impacto, proposta, CTAs e provas rápidas.</td><td>Inclui <code>DigitalCommandPanel</code> para percepção tecnológica.</td></tr>
+      <tr><td><code>DigitalCommandPanel</code></td><td>Visual de painel digital e fluxo de contacto.</td><td>Decorativo; não processa dados reais.</td></tr>
+      <tr><td><code>Guarantees</code></td><td>Garantias comerciais curtas.</td><td>Resposta, orçamento, processo e suporte.</td></tr>
+      <tr><td><code>Audience</code></td><td>Segmentos: empresas, sistemas, restaurantes, lojas.</td><td>Focado em clareza por nicho.</td></tr>
+      <tr><td><code>CompetitiveAdvantages</code></td><td>Diferenciação contra ofertas genéricas.</td><td>Mostra o que a ISLA faz além do webdesign.</td></tr>
+      <tr><td><code>LaunchPlaybook</code></td><td>Plano pós-lançamento.</td><td>Mostra que o site vem com orientação prática.</td></tr>
+      <tr><td><code>Services</code></td><td>Lista de serviços com links para páginas específicas.</td><td>Conecta home a rotas de serviço.</td></tr>
+      <tr><td><code>Pricing</code></td><td>Pacotes e preços de referência.</td><td>Valores quebrados e posicionados comercialmente.</td></tr>
+      <tr><td><code>ContactForm</code></td><td>Captura lead/orçamento.</td><td>Validação cliente + servidor, honeypot e RGPD.</td></tr>
+      <tr><td><code>CookieConsent</code></td><td>Consentimento de cookies.</td><td>Analytics só carrega se consentido.</td></tr>
+      <tr><td><code>GoogleAnalytics</code></td><td>Carregamento condicional do GA.</td><td>Usa anonimização de IP.</td></tr>
+      <tr><td><code>FloatingWhatsApp</code></td><td>CTA persistente para WhatsApp.</td><td>Usa número configurável via env.</td></tr>
+    </table>
+  </section>
+
+  <section class="page-break">
+    <h2>7. Internacionalização</h2>
+    <p>
+      O projeto usa <code>next-intl</code> com locales <code>pt</code> e <code>en</code>.
+      A configuração principal fica em <code>navigation.ts</code> e <code>i18n/request.ts</code>.
+    </p>
+    <pre>export const locales = ['en', 'pt'] as const;
+export const localePrefix = 'always';
+export const routing = defineRouting({
+  locales,
+  defaultLocale: 'pt',
+  localePrefix
+});</pre>
+    <h3>Boas práticas para futuras alterações</h3>
+    <ul>
+      <li>Ao adicionar texto visível, adicionar sempre em <code>messages/pt.json</code> e <code>messages/en.json</code>.</li>
+      <li>Evitar texto hardcoded em componentes, salvo rótulos técnicos decorativos que não impactem conteúdo.</li>
+      <li>Após editar mensagens, rodar <code>npm run build</code> para apanhar chaves ausentes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. Formulário e Fluxo de Contacto</h2>
+    <h3>Campos capturados</h3>
+    <ul>
+      <li>Nome</li>
+      <li>Email</li>
+      <li>WhatsApp</li>
+      <li>Tipo de projeto</li>
+      <li>Mensagem</li>
+      <li>Aceitação da Política de Privacidade</li>
+      <li>Campo honeypot invisível <code>website</code> para reduzir spam</li>
+    </ul>
+    <h3>Fluxo técnico</h3>
+    <pre>ContactForm.tsx
+  -> contactFormSchema.parse(formData)
+  -> fetch('/api/contact', POST)
+  -> app/api/contact/route.ts
+      -> limite de tamanho
+      -> parse JSON
+      -> honeypot
+      -> rate limit por IP
+      -> sanitização
+      -> validação Zod
+      -> fetch Resend API
+      -> resposta no-store</pre>
+    <h3>Comentários de engenharia</h3>
+    <ul>
+      <li>A validação no cliente melhora UX; a validação no servidor é a barreira real de segurança.</li>
+      <li>O rate limit em memória é adequado para baixo volume, mas não é distribuído entre múltiplas instâncias/serverless.</li>
+      <li>Para produção com tráfego maior, recomenda-se mover rate limit para Redis/Upstash/Vercel KV.</li>
+      <li>O envio de email acontece no servidor; a chave <code>RESEND_API_KEY</code> nunca deve ir para o cliente.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>9. Segurança Técnica</h2>
+    <table>
+      <tr><th>Controlo</th><th>Implementação</th><th>Comentário</th></tr>
+      <tr><td>HSTS</td><td><code>Strict-Transport-Security</code></td><td>Força HTTPS em produção.</td></tr>
+      <tr><td>Anti-clickjacking</td><td><code>X-Frame-Options: DENY</code> e <code>frame-ancestors 'none'</code></td><td>Evita embed do site em frames maliciosos.</td></tr>
+      <tr><td>MIME sniffing</td><td><code>X-Content-Type-Options: nosniff</code></td><td>Reduz execução indevida de tipos de ficheiro.</td></tr>
+      <tr><td>Referrer</td><td><code>strict-origin-when-cross-origin</code></td><td>Limita exposição de URLs completas em navegação externa.</td></tr>
+      <tr><td>Permissions Policy</td><td>camera, microphone, geolocation desativados</td><td>Princípio de menor privilégio.</td></tr>
+      <tr><td>CSP</td><td><code>Content-Security-Policy</code></td><td>Restringe scripts, estilos, imagens, frames, workers e forms.</td></tr>
+      <tr><td>COOP/CORP</td><td><code>same-origin</code></td><td>Melhora isolamento do contexto de navegação.</td></tr>
+      <tr><td>API cache</td><td><code>Cache-Control: no-store</code></td><td>Evita cache de respostas do formulário.</td></tr>
+      <tr><td>Validação</td><td>Zod em <code>lib/validations.ts</code></td><td>Tipagem e validação de formato, tamanho e campos obrigatórios.</td></tr>
+      <tr><td>Sanitização</td><td><code>lib/sanitization.ts</code></td><td>Remove caracteres de controlo e caracteres HTML perigosos.</td></tr>
+      <tr><td>Escape HTML</td><td><code>escapeHtml</code> antes do email</td><td>Defesa extra no HTML enviado por email.</td></tr>
+      <tr><td>Anti-spam</td><td>Honeypot + rate limit</td><td>Reduz bots simples e abuso repetido.</td></tr>
+    </table>
+
+    <div class="warning">
+      <strong>Ponto de atenção:</strong> a CSP ainda permite <code>'unsafe-inline'</code> em scripts e estilos para compatibilidade com Next/GA/estilos inline.
+      Uma evolução futura seria trabalhar com nonce/hashes e remover inline scripts onde possível.
+    </div>
+  </section>
+
+  <section class="page-break">
+    <h2>10. RGPD, LGPD e Cookies</h2>
+    <h3>Medidas implementadas</h3>
+    <ul>
+      <li>Banner de cookies com essenciais obrigatórios e analytics opcionais.</li>
+      <li>Analytics só carrega após consentimento explícito.</li>
+      <li>Cookie de consentimento inclui estado, data de atualização e versão.</li>
+      <li>Preferências podem ser reabertas pelo link <code>Cookies</code> no rodapé.</li>
+      <li>Formulário exige aceitação da Política de Privacidade.</li>
+      <li>Política de Privacidade descreve dados, finalidades, bases legais, direitos, subprocessadores, conservação e transferências.</li>
+      <li>Política menciona RGPD e princípios compatíveis com LGPD quando aplicável.</li>
+    </ul>
+
+    <h3>Base legal e minimização</h3>
+    <table>
+      <tr><th>Dado</th><th>Finalidade</th><th>Base provável</th><th>Comentário</th></tr>
+      <tr><td>Nome</td><td>Identificar pedido de contacto</td><td>Diligências pré-contratuais</td><td>Necessário para resposta comercial.</td></tr>
+      <tr><td>Email</td><td>Responder ao orçamento</td><td>Diligências pré-contratuais</td><td>Canal de resposta.</td></tr>
+      <tr><td>WhatsApp</td><td>Contacto rápido</td><td>Diligências pré-contratuais/consentimento contextual</td><td>Campo essencial para a proposta comercial atual.</td></tr>
+      <tr><td>Tipo de projeto</td><td>Triagem do pedido</td><td>Diligências pré-contratuais</td><td>Ajuda a preparar resposta adequada.</td></tr>
+      <tr><td>Mensagem</td><td>Contexto do pedido</td><td>Diligências pré-contratuais</td><td>Limitada a 1000 caracteres.</td></tr>
+      <tr><td>Cookie analytics</td><td>Medição de desempenho</td><td>Consentimento</td><td>Não carrega se recusado.</td></tr>
+    </table>
+
+    <div class="note">
+      Para conformidade plena, recomenda-se validar a política final com advogado/consultor de proteção de dados,
+      sobretudo se a ISLA vier a tratar dados de clientes finais, pagamentos, campanhas ou bases de leads.
+    </div>
+  </section>
+
+  <section>
+    <h2>11. SEO, Sitemap e Robots</h2>
+    <p>
+      A camada SEO fica concentrada em <code>lib/seo.ts</code>, <code>app/sitemap.ts</code>, <code>app/robots.ts</code>
+      e metadata das páginas.
+    </p>
+    <h3>Funcionalidades</h3>
+    <ul>
+      <li>URLs localizadas em PT/EN.</li>
+      <li>Alternates por locale.</li>
+      <li>Sitemap com páginas estáticas e serviços.</li>
+      <li>Robots permite indexação geral e bloqueia <code>/api/</code>.</li>
+      <li>Metadados Open Graph e Twitter configurados no layout localizado.</li>
+    </ul>
+    <h3>Ponto de atenção</h3>
+    <p>
+      Confirmar domínio final em <code>siteUrl</code> e metadata. Se o domínio oficial for alterado,
+      atualizar <code>lib/seo.ts</code>, <code>metadataBase</code>, sitemap, canonical e Open Graph.
+    </p>
+  </section>
+
+  <section>
+    <h2>12. Variáveis de Ambiente</h2>
+    <table>
+      <tr><th>Variável</th><th>Tipo</th><th>Uso</th><th>Obrigatória?</th></tr>
+      <tr><td><code>RESEND_API_KEY</code></td><td>Server-only</td><td>Autentica envio de email pela Resend.</td><td>Sim para formulário em produção.</td></tr>
+      <tr><td><code>CONTACT_TO_EMAIL</code></td><td>Server-only</td><td>Email que recebe pedidos.</td><td>Recomendado.</td></tr>
+      <tr><td><code>CONTACT_FROM_EMAIL</code></td><td>Server-only</td><td>Remetente validado na Resend.</td><td>Recomendado em produção.</td></tr>
+      <tr><td><code>NEXT_PUBLIC_WHATSAPP</code></td><td>Público</td><td>Número usado nos links de WhatsApp.</td><td>Opcional; há fallback.</td></tr>
+      <tr><td><code>NEXT_PUBLIC_GA_ID</code></td><td>Público</td><td>ID do Google Analytics.</td><td>Opcional.</td></tr>
+      <tr><td><code>NEXT_PUBLIC_SITE_URL</code></td><td>Público</td><td>URL base se usada por helpers/config.</td><td>Recomendado.</td></tr>
+    </table>
+    <div class="warning">
+      Nunca publicar <code>.env.local</code> em GitHub, Netlify, fóruns, screenshots ou mensagens. O ficheiro foi preservado e não deve ser exposto.
+    </div>
+  </section>
+
+  <section>
+    <h2>13. Build, Lint e Qualidade</h2>
+    <h3>Comandos validados</h3>
+    <pre>npm run lint
+npm run build
+npm audit
+npm ls --depth=0</pre>
+    <table>
+      <tr><th>Comando</th><th>Resultado esperado</th></tr>
+      <tr><td><code>npm run lint</code></td><td>Sem erros e sem warnings.</td></tr>
+      <tr><td><code>npm run build</code></td><td>Compilação e geração estática concluídas.</td></tr>
+      <tr><td><code>npm audit</code></td><td><code>found 0 vulnerabilities</code>.</td></tr>
+      <tr><td><code>npm ls --depth=0</code></td><td>Sem pacotes extraneous.</td></tr>
+    </table>
+  </section>
+
+  <section class="page-break">
+    <h2>14. Limpeza e Código Removido</h2>
+    <p>
+      Para deixar o projeto mais leve e reduzir manutenção, foram removidos componentes e dependências não usados.
+    </p>
+    <table>
+      <tr><th>Removido</th><th>Motivo</th></tr>
+      <tr><td><code>BlogPreview.tsx</code></td><td>Componente antigo sem uso no site atual.</td></tr>
+      <tr><td><code>VideoShowcase.tsx</code></td><td>Componente antigo sem uso.</td></tr>
+      <tr><td><code>TechStack.tsx</code></td><td>Componente antigo sem uso.</td></tr>
+      <tr><td><code>CSPNonceProvider.tsx</code></td><td>Provider de nonce não integrado.</td></tr>
+      <tr><td><code>lib/security.ts</code></td><td>Função <code>generateNonce</code> sem uso.</td></tr>
+      <tr><td><code>lib/utils.ts</code></td><td>Helpers sem uso.</td></tr>
+      <tr><td><code>ISLA.png</code></td><td>Imagem duplicada/fora do uso principal; <code>public/logo.png</code> é a fonte do site.</td></tr>
+      <tr><td><code>dompurify</code>, <code>jsdom</code> e tipos</td><td>Dependências pesadas removidas após sanitização própria para texto simples.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>15. Deploy e Operação</h2>
+    <h3>Fluxo recomendado</h3>
+    <ol>
+      <li>Alterar código localmente.</li>
+      <li>Rodar <code>npm run lint</code>.</li>
+      <li>Rodar <code>npm run build</code>.</li>
+      <li>Rodar <code>npm audit</code>.</li>
+      <li>Verificar <code>/pt</code>, <code>/en</code>, <code>/pt/contacto</code> e páginas de serviço.</li>
+      <li>Publicar no GitHub/Vercel.</li>
+      <li>Testar formulário em produção com email real.</li>
+    </ol>
+    <h3>Checklist de deploy</h3>
+    <ul>
+      <li>Verificar se <code>RESEND_API_KEY</code> está definida na Vercel.</li>
+      <li>Verificar se <code>CONTACT_FROM_EMAIL</code> usa domínio/remetente validado na Resend.</li>
+      <li>Confirmar domínio final em SEO/canonical.</li>
+      <li>Confirmar se Analytics está configurado e só carrega após consentimento.</li>
+      <li>Testar WhatsApp em mobile.</li>
+      <li>Testar política de cookies: aceitar, rejeitar e reabrir preferências.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>16. Riscos Residuais e Melhorias Futuras</h2>
+    <table>
+      <tr><th>Risco/Melhoria</th><th>Prioridade</th><th>Comentário</th></tr>
+      <tr>
+        <td>Rate limit em memória</td>
+        <td><span class="badge warn">Média</span></td>
+        <td>Em serverless/múltiplas instâncias, usar armazenamento externo como Redis/Upstash/Vercel KV.</td>
+      </tr>
+      <tr>
+        <td>CSP com inline scripts/styles</td>
+        <td><span class="badge warn">Média</span></td>
+        <td>Funciona, mas uma CSP por nonce/hashes seria mais rigorosa.</td>
+      </tr>
+      <tr>
+        <td>Auditoria jurídica RGPD/LGPD</td>
+        <td><span class="badge warn">Média</span></td>
+        <td>Recomendado antes de tráfego pago, CRM, newsletter ou tratamento maior de dados.</td>
+      </tr>
+      <tr>
+        <td>Observabilidade</td>
+        <td><span class="badge info">Baixa</span></td>
+        <td>Adicionar logs estruturados/monitorização se o volume de leads crescer.</td>
+      </tr>
+      <tr>
+        <td>Testes automatizados</td>
+        <td><span class="badge info">Baixa/Média</span></td>
+        <td>Adicionar testes para formulário, consentimento e rotas críticas.</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>17. Checklist de Manutenção</h2>
+    <h3>Mensal</h3>
+    <ul>
+      <li>Executar <code>npm audit</code>.</li>
+      <li>Executar <code>npm run build</code>.</li>
+      <li>Testar formulário e WhatsApp.</li>
+      <li>Confirmar se as páginas legais ainda refletem subprocessadores reais.</li>
+      <li>Rever preços e oferta se o mercado mudar.</li>
+    </ul>
+    <h3>Antes de cada publicação</h3>
+    <ul>
+      <li>Não commitar <code>.env.local</code>.</li>
+      <li>Não inserir chaves em componentes client-side.</li>
+      <li>Não adicionar analytics, pixels ou marketing tags sem consentimento explícito.</li>
+      <li>Se adicionar novo texto, atualizar PT e EN.</li>
+      <li>Se adicionar nova rota, atualizar sitemap/SEO se necessário.</li>
+    </ul>
+    <h3>Ao adicionar novas integrações</h3>
+    <ul>
+      <li>Mapear dados pessoais tratados.</li>
+      <li>Adicionar subprocessador na política se aplicável.</li>
+      <li>Rever CSP e permissões.</li>
+      <li>Verificar se precisa de consentimento separado.</li>
+    </ul>
+  </section>
+
+  <section class="page-break">
+    <h2>18. Fontes Normativas Consultadas</h2>
+    <p>Referências usadas para orientar a revisão de segurança, cookies e privacidade:</p>
+    <ul>
+      <li>European Data Protection Board - Process personal data lawfully: <a href="https://www.edpb.europa.eu/sme-data-protection-guide/process-personal-data-lawfully_en">edpb.europa.eu</a></li>
+      <li>European Data Protection Board - Secure personal data: <a href="https://www.edpb.europa.eu/sme-data-protection-guide/secure-personal-data_en">edpb.europa.eu</a></li>
+      <li>European Data Protection Board - Consent requirements: <a href="https://www.edpb.europa.eu/sme-data-protection-guide/faq-frequently-asked-questions/answer/how-can-i-obtain-valid-consent_en">edpb.europa.eu</a></li>
+      <li>GDPR.eu - Cookies and ePrivacy: <a href="https://gdpr.eu/cookies/">gdpr.eu/cookies</a></li>
+      <li>ANPD/Gov.br - Direitos dos titulares na LGPD: <a href="https://www.gov.br/anpd/pt-br/acesso-a-informacao/perguntas-frequentes/perguntas-frequentes/6-direitos-dos-titulares-de-dados/6-1-quais-sao-os">gov.br/anpd</a></li>
+      <li>Gov.br - Princípios fundamentais da LGPD: <a href="https://www.gov.br/funasa/pt-br/acesso-a-informacao/lei-geral-de-protecao-de-dados-pessoais-lgpd/principios-fundamentais-da-lgpd-1">gov.br</a></li>
+    </ul>
+
+    <h2>19. Estado Final</h2>
+    <table>
+      <tr><th>Item</th><th>Estado</th></tr>
+      <tr><td>Arquitetura documentada</td><td><span class="badge">Sim</span></td></tr>
+      <tr><td>Segurança documentada</td><td><span class="badge">Sim</span></td></tr>
+      <tr><td>RGPD/LGPD documentado</td><td><span class="badge">Sim</span></td></tr>
+      <tr><td>Fluxo de contacto documentado</td><td><span class="badge">Sim</span></td></tr>
+      <tr><td>Ficheiros removidos e limpeza documentada</td><td><span class="badge">Sim</span></td></tr>
+      <tr><td>Build/lint/audit executados</td><td><span class="badge">Sim</span></td></tr>
+    </table>
+  </section>
+</body>
+</html>
